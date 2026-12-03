@@ -2,6 +2,7 @@
 # 사용법:
 #   ./build.sh               앱 빌드 (build/Maccordion.app)
 #   ./build.sh run           빌드 후 실행
+#   ./build.sh release       배포용 zip (dist/Maccordion-<버전>.zip, Apple Silicon 전용: 뚜껑 각도 센서가 있는 맥북만 지원)
 #   ./build.sh test          Core 자체 테스트
 #   ./build.sh logo          Resources/LogoSource.png → Logo.png(투명 배경) → AppIcon.icns
 #   ./build.sh angle         뚜껑 각도 실시간 확인 (M1 도구)
@@ -71,6 +72,22 @@ case "${1:-}" in
         swiftc -O -target "$TARGET" "${CORE[@]}" Sources/Tools/lidangle/main.swift -o .build/lidangle
         shift
         exec .build/lidangle "$@"
+        ;;
+    release)
+        TARGET="arm64-apple-macos14"
+        build_app
+        # iCloud 폴더 안에서는 확장 속성이 다시 붙으므로 바깥 임시 폴더에서 서명하고 묶는다
+        STAGE="$(mktemp -d)"
+        trap 'rm -rf "$STAGE"' EXIT
+        ditto --noextattr --noqtn "$APP" "$STAGE/Maccordion.app"
+        codesign --force --sign - "$STAGE/Maccordion.app" >/dev/null
+        codesign --verify --strict "$STAGE/Maccordion.app"
+        mkdir -p dist
+        ZIP="dist/Maccordion-$VERSION.zip"
+        rm -f "$ZIP"
+        ditto -c -k --keepParent "$STAGE/Maccordion.app" "$ZIP"
+        echo "배포 파일: $ZIP"
+        shasum -a 256 "$ZIP"
         ;;
     run)
         build_app

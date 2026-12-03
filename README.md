@@ -34,6 +34,15 @@
 - macOS 14 (Sonoma) 이상
 - 뚜껑 각도 센서가 있는 Apple Silicon 맥북 (MacBook Air M3에서 확인)
 
+## 설치
+
+1. [Releases](https://github.com/sonbumsu/Maccordion/releases/latest)에서 `Maccordion-x.x.x.zip`을 내려받아 압축을 풀어요.
+2. `Maccordion.app`을 **응용 프로그램** 폴더로 옮기고 열어요.
+3. **"Apple이 확인할 수 없습니다"** 경고가 뜨면: 경고 창을 닫고 **시스템 설정 → 개인정보 보호 및 보안** 아래쪽의 *"Maccordion이(가) 차단되었습니다"* 옆 **그래도 열기**를 눌러요.
+   (안 되면 터미널에서 `xattr -dr com.apple.quarantine /Applications/Maccordion.app` 실행 후 다시 열기)
+
+> Apple 개발자 인증을 받지 않은 무료 앱이라 처음 한 번은 직접 허용해야 해요.
+
 ## 빌드
 
 Xcode 없이 Command Line Tools만으로 빌드해요.
@@ -41,6 +50,7 @@ Xcode 없이 Command Line Tools만으로 빌드해요.
 ```sh
 ./build.sh run      # 빌드 후 실행 (build/Maccordion.app)
 ./build.sh test     # 자체 테스트
+./build.sh release  # 배포용 zip (dist/Maccordion-<버전>.zip)
 ./build.sh angle    # 뚜껑 각도 실시간 확인
 ./build.sh logo     # 로고/앱 아이콘 다시 만들기
 ```

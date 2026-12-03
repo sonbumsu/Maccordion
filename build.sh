@@ -75,12 +75,11 @@ case "${1:-}" in
         ;;
     release)
         TARGET="arm64-apple-macos14"
-        build_app
-        # iCloud 폴더 안에서는 확장 속성이 다시 붙으므로 바깥 임시 폴더에서 서명하고 묶는다
+        # iCloud 폴더 안에서는 서명 직전에 확장 속성이 다시 붙어 실패할 수 있어서, 바깥 임시 폴더에 만든다
         STAGE="$(mktemp -d)"
         trap 'rm -rf "$STAGE"' EXIT
-        ditto --noextattr --noqtn "$APP" "$STAGE/Maccordion.app"
-        codesign --force --sign - "$STAGE/Maccordion.app" >/dev/null
+        APP="$STAGE/Maccordion.app"
+        build_app
         codesign --verify --strict "$STAGE/Maccordion.app"
         mkdir -p dist
         ZIP="dist/Maccordion-$VERSION.zip"

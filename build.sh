@@ -19,7 +19,7 @@ mkdir -p .build
 build_app() {
     rm -rf "$APP"
     mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-    swiftc -O -target "$TARGET" -module-name Maccordion $CORE Sources/App/*.swift -o "$APP/Contents/MacOS/Maccordion"
+    swiftc -O -target "$TARGET" -module-name Maccordion "${CORE[@]}" Sources/App/*.swift -o "$APP/Contents/MacOS/Maccordion"
     cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
     cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -64,11 +64,11 @@ case "${1:-}" in
         make_logo
         ;;
     test)
-        swiftc -O -target "$TARGET" $CORE Tests/main.swift -o .build/selftest
+        swiftc -O -target "$TARGET" "${CORE[@]}" Tests/main.swift -o .build/selftest
         exec .build/selftest
         ;;
     angle)
-        swiftc -O -target "$TARGET" $CORE Sources/Tools/lidangle/main.swift -o .build/lidangle
+        swiftc -O -target "$TARGET" "${CORE[@]}" Sources/Tools/lidangle/main.swift -o .build/lidangle
         shift
         exec .build/lidangle "$@"
         ;;

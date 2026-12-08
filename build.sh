@@ -20,7 +20,15 @@ mkdir -p .build
 build_app() {
     rm -rf "$APP"
     mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-    swiftc -O -target "$TARGET" -module-name Maccordion "${CORE[@]}" Sources/App/*.swift -o "$APP/Contents/MacOS/Maccordion"
+    # iCloud가 동기화하며 소스 파일을 건드리면 swiftc가 "modified during the build"로 멈추므로,
+    # 소스를 iCloud 밖으로 복사해서 컴파일한다.
+    local src="$HOME/Library/Caches/Maccordion-build/src"
+    rm -rf "$src"
+    mkdir -p "$src"
+    rsync -a Sources Vendor "$src/"
+    swiftc -O -target "$TARGET" -module-name Maccordion \
+        "$src"/Sources/Core/**/*.swift "$src"/Sources/App/*.swift "$src"/Vendor/LighthouseSDK/*.swift \
+        -o "$APP/Contents/MacOS/Maccordion"
     cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
     cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>

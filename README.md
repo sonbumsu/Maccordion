@@ -55,6 +55,17 @@ Xcode 없이 Command Line Tools만으로 빌드해요.
 ./build.sh logo     # 로고/앱 아이콘 다시 만들기
 ```
 
+## 새 버전 알림과 익명 사용 통계
+
+맥코디언은 직접 운영하는 서버([등대](https://github.com/sonbumsu/Deungdae))로 아래 정보만 보냅니다.
+
+- 새 버전 확인: 지금 버전, 칩 종류 (실행할 때와 앱 메뉴의 **업데이트 확인…**)
+- 익명 사용 통계: 앱을 처음 켤 때 만드는 무작위 설치 ID, 앱·macOS 버전, 칩 종류, 실행 시각, 크래시 정보(macOS가 모아 주는 MetricKit 진단)
+
+이름·이메일·IP 기반 위치·화면·입력 내용(누른 건반 포함)은 보내지 않습니다. 앱 메뉴의 **익명 사용 통계 보내기**를 끄면 더 보내지 않고, 보내지 못하고 쌓여 있던 기록과 설치 ID도 지웁니다.
+
+등대 SDK는 `Vendor/LighthouseSDK/`에 복사해 두었습니다 (`Tools/update-lighthouse.sh`로 갱신, 직접 고치지 않음).
+
 ## 문서
 
 - [SPEC.md](SPEC.md) — 제품 명세서

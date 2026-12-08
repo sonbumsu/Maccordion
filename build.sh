@@ -10,7 +10,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION="${VERSION:-0.2.0}"
+VERSION="${VERSION:-0.2.1}"
 BUNDLE_ID="${BUNDLE_ID:-app.maccordion.mac}"
 TARGET="$(uname -m)-apple-macos14"
 CORE=(Sources/Core/**/*.swift)
@@ -42,7 +42,7 @@ build_app() {
     <key>CFBundleDisplayName</key><string>맥코디언</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>
-    <key>CFBundleVersion</key><string>2</string>
+    <key>CFBundleVersion</key><string>3</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>NSHighResolutionCapable</key><true/>
 </dict>
